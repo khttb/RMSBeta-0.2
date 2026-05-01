@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="style.css">
+        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- SEO: Primary Meta Tags -->
+        <title>FoodieHub | Enjoy Delicious Food & Book a Table Online</title>
+        <meta name="description" content="FoodieHub offers a delicious menu of freshly prepared meals. Browse our popular food items, book a table online, and enjoy a healthy dining experience.">
+        <meta name="keywords" content="restaurant, food menu, book a table, healthy food, delicious meals, online booking, FoodieHub">
+        <meta name="author" content="Alpha Team">
+        <meta name="robots" content="index, follow">
+        <link rel="canonical" href="https://www.foodiehub.com/">
+
+        <!-- SEO: Open Graph (for social sharing) -->
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="FoodieHub | Enjoy Delicious Food & Book a Table Online">
+        <meta property="og:description" content="Browse our menu of freshly prepared meals and book a table at FoodieHub. Healthy food, great taste.">
+        <meta property="og:image" content="https://www.foodiehub.com/images/og-cover.jpg">
+        <meta property="og:url" content="https://www.foodiehub.com/">
+        <meta property="og:site_name" content="FoodieHub">
+
+        <!-- SEO: Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="FoodieHub | Delicious Food & Online Booking">
+        <meta name="twitter:description" content="Browse our menu of freshly prepared meals and book a table at FoodieHub.">
+        <meta name="twitter:image" content="https://www.foodiehub.com/images/og-cover.jpg">
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+        <!-- SEO: Structured Data (JSON-LD) -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Restaurant",
+          "name": "FoodieHub",
+          "description": "A restaurant offering delicious, freshly prepared meals with online table booking.",
+          "url": "https://www.foodiehub.com",
+          "telephone": "+20-XXX-XXXXXXX",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Smart Village",
+            "addressLocality": "Cairo",
+            "addressCountry": "EG"
+          },
+          "servesCuisine": "International",
+          "priceRange": "$$",
+          "hasMenu": "https://www.foodiehub.com/menu.html",
+          "sameAs": [
+            "https://www.facebook.com/foodiehub",
+            "https://www.instagram.com/foodiehub"
+          ]
+        }
+        </script>
+    </head>
+    <body>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <div class="header">
+
+        <!-- Mobile side menu -->
+        <div class="headerbar" role="navigation" aria-label="Mobile navigation">
+            <div class="account">
+                <ul>
+                    <a href="index.html" aria-label="Home">
+                        <li><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></li>
+                    </a>
+                    <a href="#" aria-label="Search">
+                        <li><i class="fa-solid fa-magnifying-glass searchicon1" aria-hidden="true"></i></li>
+                    </a>
+                    <a href="">
+                        <li><i class="fa-solid fa-magnifying-glass searchicon" id="searchicon1" aria-hidden="true"></i></li>
+                    </a>
+                    <div class="search" id="searchinput1" role="search" aria-label="Site search">
+                        <input type="search" placeholder="Search food..." aria-label="Search food items">
+                        <i class="fa-solid fa-magnifying-glass srchicon" aria-hidden="true"></i>
+                    </div>
+                    <a href="account.html" aria-label="My account">
+                        <li><i class="fa-solid fa-user" id="user-mb" aria-hidden="true"></i></li>
+                    </a>
+                </ul>
+            </div>
+            <nav class="nav" aria-label="Main navigation">
+                <ul>
+                    <a href="index.html"><li>Home</li></a>
+                    <a href="about.html"><li>About</li></a>
+                    <a href="menu.html"><li>Food Menu</li></a>
+                    <a href="booking.html"><li>Book Table</li></a>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Logo -->
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo.png" alt="FoodieHub logo - go to homepage" width="150" height="50">
+            </a>
+        </div>
+
+        <!-- Hamburger icon (mobile) -->
+        <div class="bar" role="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="headerbar">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            <i class="fa-solid fa-xmark" id="hdcross" aria-hidden="true"></i>
+        </div>
+
+        <!-- Desktop navigation -->
+        <nav class="nav" aria-label="Main navigation">
+            <ul>
+                <a href="index.html"><li>Home</li></a>
+                <a href="about.html"><li>About</li></a>
+                <a href="menu.html"><li>Food Menu</li></a>
+                <a href="booking.html"><li>Book Table</li></a>
+            </ul>
+        </nav>
+
+        <!-- Desktop account icons -->
+        <div class="account">
+            <ul>
+                <a href="index.html" aria-label="Home">
+                    <li><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></li>
+                </a>
+                <a href="#" aria-label="Search">
+                    <li><i class="fa-solid fa-magnifying-glass serchicon2" id="searchicon2" aria-hidden="true"></i></li>
+                </a>
+                <div class="search" id="searchinput2" role="search" aria-label="Site search">
+                    <input type="search" placeholder="Search food..." aria-label="Search food items">
+                    <i class="fa-solid fa-magnifying-glass serchicon" aria-hidden="true"></i>
+                </div>
+                <a href="account.html" aria-label="My account">
+                    <li><i class="fa-solid fa-user" id="user-lap" aria-hidden="true"></i></li>
+                </a>
+            </ul>
+        </div>
+
+    </div>
+</header>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main>
+<div class="home">
+
+    <!-- Hero Section -->
+    <section class="main_slide" aria-label="Hero section">
+        <div>
+            <h1>Enjoy Delicious Food In Your Healthy Life.</h1>
+            <p>Discover a world of flavour — freshly prepared meals made with the finest ingredients, delivered straight to your table.</p>
+            <a href="menu.html">
+                <button class="red_btn" aria-label="Visit our food menu">
+                    Visit Now <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+                </button>
+            </a>
+        </div>
+        <div>
+            <img src="images/hero-food.png" alt="A beautiful plate of freshly prepared food at FoodieHub" width="500" height="400">
+        </div>
+    </section>
+
+    <!-- Food Category Items -->
+    <section class="food-items" aria-label="Food categories">
+        <article class="item">
+            <div>
+                <img src="images/category-breakfast.png" alt="Breakfast dishes at FoodieHub" width="160" height="160">
+            </div>
+            <h2>Breakfast</h2>
+            <p>Start your day right with our freshly made breakfast options — from classic eggs to healthy smoothie bowls.</p>
+            <a href="menu.html#breakfast">
+                <button class="red_btn">See Menu</button>
+            </a>
+        </article>
+        <article class="item">
+            <div>
+                <img src="images/category-dinner.png" alt="Dinner dishes at FoodieHub" width="160" height="160">
+            </div>
+            <h2>Dinner</h2>
+            <p>End your evening perfectly with our rich, carefully crafted dinner menu featuring international favourites.</p>
+            <a href="menu.html#dinner">
+                <button class="white_btn">See Menu</button>
+            </a>
+        </article>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="main_slide2" aria-label="Why choose FoodieHub">
+        <div class="fooding">
+            <img src="images/chef-cooking.png" alt="Our chef preparing a fresh meal in the FoodieHub kitchen" width="500" height="400">
+        </div>
+        <div class="question">
+            <div>
+                <h2>Why People Choose Us?</h2>
+            </div>
+            <div>
+                <div class="q-ans">
+                    <div>
+                        <img src="images/icon-menu.png" alt="Food menu icon" width="45" height="45">
+                    </div>
+                    <div>
+                        <h3>Choose Your Favourite</h3>
+                        <p>Browse a wide selection of dishes and customise your meal exactly the way you like it.</p>
+                    </div>
+                </div>
+                <div class="q-ans">
+                    <div>
+                        <img src="images/icon-fresh.png" alt="Fresh ingredients icon" width="45" height="45">
+                    </div>
+                    <div>
+                        <h3>Fresh Ingredients</h3>
+                        <p>Every dish is made with locally sourced, seasonal ingredients for maximum flavour and nutrition.</p>
+                    </div>
+                </div>
+                <div class="q-ans">
+                    <div>
+                        <img src="images/icon-booking.png" alt="Table booking icon" width="45" height="45">
+                    </div>
+                    <div>
+                        <h3>Easy Table Booking</h3>
+                        <p>Reserve your table online in seconds — no phone calls, no waiting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Food Items -->
+    <section class="main_slide3" aria-label="Popular food items">
+        <div class="fav-head">
+            <h2>Our Popular Food Items</h2>
+            <p>Discover the dishes our customers love most, made fresh every day.</p>
+        </div>
+        <div class="fav-food">
+            <article class="item">
+                <div><img src="images/item-burger.png" alt="Classic beef burger with fries" width="160" height="160"></div>
+                <h3>Classic Burger</h3>
+                <p>Juicy beef patty with fresh lettuce, tomato, and our signature sauce.</p>
+                <p class="fav-price">$8.90</p>
+            </article>
+            <article class="item">
+                <div><img src="images/item-pasta.png" alt="Creamy pasta carbonara" width="160" height="160"></div>
+                <h3>Pasta Carbonara</h3>
+                <p>Creamy Italian pasta with crispy pancetta and parmesan cheese.</p>
+                <p class="fav-price">$10.50</p>
+            </article>
+            <article class="item">
+                <div><img src="images/item-salad.png" alt="Fresh garden salad bowl" width="160" height="160"></div>
+                <h3>Garden Salad</h3>
+                <p>A vibrant mix of seasonal vegetables with house dressing.</p>
+                <p class="fav-price">$5.90</p>
+            </article>
+            <article class="item">
+                <div><img src="images/item-pizza.png" alt="Margherita pizza with fresh basil" width="160" height="160"></div>
+                <h3>Margherita Pizza</h3>
+                <p>Stone-baked pizza with rich tomato sauce, mozzarella, and fresh basil.</p>
+                <p class="fav-price">$12.90</p>
+            </article>
+        </div>
+        <div class="dsgn" aria-hidden="true"></div>
+    </section>
+
+    <!-- Customer Feedback / Testimonial -->
+    <section class="main_slide4" aria-label="Customer feedback">
+        <div class="chef-feed">
+            <h2>Customer Feedback</h2>
+            <p>Our customers are at the heart of everything we do. Here is what some of them have to say about their FoodieHub experience.</p>
+            <blockquote>
+                <p>"Absolutely incredible food and service. The pasta was the best I have ever tasted and booking our table online was effortless. We will definitely be back!"</p>
+            </blockquote>
+            <div class="chef-detail">
+                <div>
+                    <img src="images/customer-avatar.png" alt="Photo of Sarah M., a happy FoodieHub customer" width="50" height="50">
+                </div>
+                <div>
+                    <h6>Sarah M.</h6>
+                    <p>Loyal Customer</p>
+                </div>
+            </div>
+        </div>
+        <div class="chef-vic" aria-label="Statistics">
+            <div>
+                <i class="fa-solid fa-hand-peace" aria-hidden="true"></i>
+                <h4>2,468</h4>
+                <p>Happy Customers</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                <h4>956</h4>
+                <p>5-Star Reviews</p>
+            </div>
+        </div>
+        <div class="chef">
+            <img src="images/chef-photo.png" alt="Head chef of FoodieHub preparing a dish" width="490" height="400">
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="letter" aria-label="Newsletter subscription">
+        <div class="letter-head">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get the latest menu updates, special offers, and exclusive deals delivered to your inbox.</p>
+        </div>
+        <div class="letter-input">
+            <div id="newsletter-feedback" role="alert" aria-live="polite" style="display:none;"></div>
+            <div>
+                <input type="email" id="newsletter-email" placeholder="Enter your email address" aria-label="Email address for newsletter subscription" autocomplete="email">
+            </div>
+            <button class="red_btn" id="newsletter-btn" aria-label="Subscribe to newsletter">Subscribe</button>
+        </div>
+    </section>
+
+</div>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" aria-label="Site footer">
+    <div class="footer-1">
+        <div class="logo">
+            <a href="index.html">
+                <img src="images/logo.png" alt="FoodieHub logo" width="200" height="60">
+            </a>
+        </div>
+        <div>
+            <address>
+                <p>Email: <a href="mailto:alpha21@hotmail.com" style="color:inherit">alpha21@hotmail.com</a></p>
+                <p>Smart Village, Cairo, Egypt</p>
+            </address>
+        </div>
+    </div>
+    <nav class="footer-2" aria-label="Footer navigation">
+        <ul style="list-style:none;padding:0">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Food Menu</a></li>
+            <li><a href="booking.html">Book Table</a></li>
+        </ul>
+        <p>&copy; 2026 FoodieHub. Powered by Alpha Team.</p>
+    </nav>
+</footer>
+
+    <script src="app.js"></script>
+    </body>
+</html>
