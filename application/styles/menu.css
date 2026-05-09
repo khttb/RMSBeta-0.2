@@ -1,0 +1,329 @@
+/* ============================================================
+   SHARED LAYOUT: Header & Footer
+   Use this file across all pages by linking it in <head>:
+   <link rel="stylesheet" href="./styles/header-footer.css">
+
+   DEPENDENCIES:
+   - Font Awesome 6.5+ (for icons)
+   - Verdana font stack (already set via * reset below)
+   ============================================================ */
+
+
+/* ----- GLOBAL RESET (keep in sync with your main index.css) ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    color: black;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    overflow-x: hidden;
+}
+body {
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -99;
+    background-image: url('../content/bkgnd.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    filter: blur(70px);
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.headerbar {
+    display: none;
+}
+
+.searchicon {
+    display: block;
+}
+
+.logo img {
+    width: 150px;
+}
+
+.bar {
+    display: none;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 0 7vw;
+    overflow-y: hidden;
+}
+
+.header ul {
+    display: flex;
+    align-items: center;
+}
+
+.header ul li:hover {
+    color: rgb(253, 57, 8);
+}
+
+.nav ul li {
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.account {
+    flex: 0.1;
+}
+
+.account ul {
+    display: flex;
+    justify-content: end;
+}
+
+.account ul li {
+    padding: 0 15px;
+    font-size: 18px;
+}
+
+.bar i:hover {
+    color: rgb(253, 57, 8);
+}
+
+.search {
+    display: flex;
+    width: 200px;
+    justify-content: center;
+}
+
+.search input {
+    width: 100%;
+    outline: none;
+    border: none;
+    padding: 5px;
+}
+
+.srchicon {
+    background-color: rgb(255, 210, 210);
+    display: block;
+    padding: 4px 5px;
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+    padding: 60px 0;
+    border-top: 2px solid rgb(248, 232, 217);
+    background-color: rgb(248, 232, 217);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.footer-1 .logo img {
+    width: 200px;
+}
+
+.footer-1 p {
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px;
+    color: yellow;            /* ← TODO: update text color if needed */
+}
+
+.footer-2 {
+    text-align: center;
+    cursor: pointer;
+}
+
+.footer-2 h2 {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.footer-2 img {
+    width: 50px;
+    margin-bottom: 15px;
+}
+
+
+/* ============================================================
+   SHARED BUTTON STYLES
+   (used in header CTAs and footer links — keep here so both
+    header and footer have consistent button styling)
+   ============================================================ */
+
+.red_btn {
+    cursor: pointer;
+    margin-top: 20px;
+    width: 160px;
+    font-weight: bold;
+    color: aliceblue;
+    line-height: 50px;
+    background-color: rgb(253, 57, 8);
+    border-radius: 5px;
+    border: 1px solid rgb(253, 57, 8);
+    transition: all 0.2s;
+}
+
+.red_btn i {
+    color: white;
+    transition: all 0.2s;
+}
+
+.red_btn:hover {
+    background-color: white;
+    box-shadow: 0 2px 15px rgb(253, 57, 8);
+    border: 1px solid rgb(253, 57, 8);
+    color: rgb(253, 57, 8);
+}
+
+.red_btn:hover i {
+    color: rgb(253, 57, 8);
+}
+
+
+/* ============================================================
+   RESPONSIVE — MOBILE (max-width: 768px)
+   ============================================================ */
+
+@media only screen and (max-width: 768px) {
+
+    /* --- Header: hide desktop nav, show hamburger --- */
+    .header .nav,
+    .header .account {
+        display: none;
+    }
+
+    .search {
+        width: 60vw;
+    }
+
+    .bar {
+        display: block;
+        cursor: pointer;
+    }
+
+    /* Mobile slide-in menu */
+    .headerbar {
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0%;
+        width: 100%;
+        bottom: 0;
+        transition: all 0.5s;
+        right: -100%;
+        background-color: rgb(252, 231, 216);
+    }
+
+    .headerbar .account,
+    .headerbar .nav {
+        display: block;
+        font-size: 18px;
+    }
+
+    .bar .fa-xmark {
+        display: none;
+        top: 20px;
+        right: 5vw;
+        position: absolute;
+        font-size: 25px;
+    }
+
+    .headerbar .nav ul {
+        flex-direction: column;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .headerbar .nav li {
+        width: 96vw;
+        margin: 10px 0;
+        padding: 15px 30px;
+        box-shadow: 0 2px 15px rgb(252, 210, 182);
+        padding: 15px;
+    }
+
+    .headerbar .account ul {
+        justify-content: space-between;
+    }
+
+    /* --- Footer: fixed to bottom on mobile --- */
+    .footer div:last-child {
+        margin-bottom: 0;
+    }
+
+    .footer {
+        padding-bottom: 0;
+        position: fixed;    /* ← TODO: remove if you don't want a sticky footer on mobile */
+        bottom: 0;
+    }
+
+    .footer-2 h2 {
+        font-size: 20px;
+    }
+
+    .footer div {
+        margin-bottom: 40px;
+    }
+
+    .footer .footer-1 div {
+        margin: 0;
+    }
+
+    /* Shared button resize */
+    .red_btn {
+        margin-top: 10px;
+        width: 120px;
+        line-height: 30px;
+        font-size: 12px;
+        padding: 0 10px;
+    }
+}
+
+
+/* ============================================================
+   ↓↓↓  YOUR PAGE-SPECIFIC STYLES GO BELOW THIS LINE  ↓↓↓
+   (or better: in a separate file, e.g. menu.css / booking.css)
+   ============================================================ */
+   #menubox{
+    margin: 20px;
+    background-color: lightgoldenrodyellow;
+    width: 97%;
+    height: 750px;
+   }
+   #innermenubox{
+    margin: 20px;
+    background-color: beige;
+    width: 97%;
+    height: 700px;
+    overflow-y: scroll;
+   }
+   #innermenubox table{
+    width: 97%;
+    margin: 15px;
+    text-align: center;
+   }
+   #innermenubox table img{
+    border-radius: 25px;
+    border: 5px white solid;
+   }
+   #innermenubox table td{
+    padding: 10px;
+   }

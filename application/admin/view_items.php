@@ -1,9 +1,16 @@
 <?php
 session_start();
+include "../db.php";
 // session_destroy();
 if(isset($_SESSION['user_id'])){
     if($_SESSION['user_type'] == "admin"){
-
+        $sql = "select * from menu_items";
+        $result = mysqli_query($conn,$sql);
+        if(!$result){
+            echo "Error: {$conn->error}";
+        } else {
+            
+        }
     } if ($_SESSION['user_type'] == "user") {
         header("#");
     }
@@ -24,6 +31,7 @@ if(isset($_SESSION['user_id'])){
         *{
             padding: 0px;
             margin: 0px;
+            overflow-x: hidden;
         }
         .header{
             padding: 30px;
@@ -58,8 +66,36 @@ if(isset($_SESSION['user_id'])){
             background-color: lightgray;
         }
         .main{
-            margin-left: 30px;
-            margin-top: 30px;
+        margin-left: 22%;
+        margin-top: 80px;
+        }
+        .main tr:nth-child(even){
+            background-color: lightgray;
+        }
+        .main table{
+            border-collapse: collapse;
+            width: 100%;
+
+        }
+        .main tr, th, td{
+            border: 1px solid black;
+            padding: 5px;
+        }
+        .main form{
+            background-color: beige;
+            padding: 30px;
+            margin-right: 20px;
+            text-align: center;
+        }
+        .main input{
+        margin-left: 22%;
+        margin-top: 80px;
+        padding: 20px;
+        border: 2px solid blue;
+        display: block;
+        }      
+        table th{
+            margin-right: 10px;
         }
     </style>
 </head>
@@ -73,9 +109,29 @@ if(isset($_SESSION['user_id'])){
         <a href="view_items.php">View Menu Items</a>
     </div>
     <div class="main">
-        <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Fugiat quidem ipsum dicta minima consectetur quam ex officia veritatis voluptate aut doloribus incidunt, velit quo consequatur eveniet placeat optio, molestiae vero!
-        </p>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Item Name</th>
+                    <th>Item Price</th>
+                    <th>Item Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php while($row = mysqli_fetch_assoc($result)){ ?>
+    <tr>
+        <td><?php echo $row['id'];?></td>
+        <td><img style="width: 100px" src="../image/<?php echo $row['image'];?>"></td>
+        <td><?php echo $row['name'];?></td>
+        <td><?php echo $row['price'];?></td>
+        <td><?php echo $row['category'];?></td>
+        </tr>
+<?php } ?>
+                
+            </tbody>
+        </table>
     </div>
 </body>
 </html>
