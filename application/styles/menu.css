@@ -299,31 +299,6 @@ body::before {
 
 
 /* ============================================================
-   ↓↓↓  YOUR PAGE-SPECIFIC STYLES GO BELOW THIS LINE  ↓↓↓
-   (or better: in a separate file, e.g. menu.css / booking.css)
+   MODERN MENU (TABLE TO CARD TRANSFORMATION)
    ============================================================ */
-   #menubox{
-    margin: 20px;
-    background-color: lightgoldenrodyellow;
-    width: 97%;
-    height: 750px;
-   }
-   #innermenubox{
-    margin: 20px;
-    background-color: beige;
-    width: 97%;
-    height: 700px;
-    overflow-y: scroll;
-   }
-   #innermenubox table{
-    width: 97%;
-    margin: 15px;
-    text-align: center;
-   }
-   #innermenubox table img{
-    border-radius: 25px;
-    border: 5px white solid;
-   }
-   #innermenubox table td{
-    padding: 10px;
-   }
+

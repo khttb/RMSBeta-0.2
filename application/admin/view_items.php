@@ -1,137 +1,338 @@
 <?php
 session_start();
 include "../db.php";
-// session_destroy();
+
 if(isset($_SESSION['user_id'])){
+
     if($_SESSION['user_type'] == "admin"){
-        $sql = "select * from menu_items";
-        $result = mysqli_query($conn,$sql);
+
+        $sql = "SELECT * FROM menu_items";
+
+        $result = mysqli_query($conn, $sql);
+
         if(!$result){
             echo "Error: {$conn->error}";
-        } else {
-            
         }
-    } if ($_SESSION['user_type'] == "user") {
-        header("#");
+
+    } else {
+        header("Location: ../login.php");
+        exit();
     }
+
 } else {
     header("Location: ../login.php");
+    exit();
 }
 ?>
 
-
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anubis Admin Dashboard</title>
-    <style type="text/css">
+
+    <title>View Menu Items</title>
+
+    <style>
+
+        /* ========== GLOBAL RESET ========== */
+
         *{
-            padding: 0px;
-            margin: 0px;
-            overflow-x: hidden;
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
         }
-        .header{
-            padding: 30px;
-            background-color: black;
-            color: white;
-            text-align: right;
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color:#f4f4f4;
         }
-        .header a{
-            text-decoration: none;
-            color: white;
-            background-color: red;
-            
-        }
-        .sidebar{
-            background-color: black;
-            color: white;
+
+        /* ========== HEADER ========== */
+
+        .admin-header{
             position: fixed;
+
             top: 0;
-            height: 100%;
-            width: 20%;
-            border: 1px solid blue;
-            text-align: center;
-        }
-        .sidebar a{
-            text-decoration: none;
-            display: block;
-            padding: 30px 10px;
-            margin: 0;
+            left: 20%;
 
-        }
-        .sidebar a:hover{
-            background-color: lightgray;
-        }
-        .main{
-        margin-left: 22%;
-        margin-top: 80px;
-        }
-        .main tr:nth-child(even){
-            background-color: lightgray;
-        }
-        .main table{
-            border-collapse: collapse;
-            width: 100%;
+            width: 80%;
+            height: 80px;
 
+            background-color: #111;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 0 40px;
+
+            z-index: 1000;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
         }
-        .main tr, th, td{
-            border: 1px solid black;
-            padding: 5px;
+
+        .admin-header-title{
+            color:white;
+            font-size:26px;
+            font-weight:bold;
         }
-        .main form{
-            background-color: beige;
-            padding: 30px;
-            margin-right: 20px;
-            text-align: center;
+
+        /* ========== LOGOUT BUTTON ========== */
+
+        .logout-btn{
+            text-decoration:none;
+
+            background-color:crimson;
+            color:white;
+
+            padding:12px 20px;
+
+            border-radius:6px;
+
+            transition:0.3s ease;
         }
-        .main input{
-        margin-left: 22%;
-        margin-top: 80px;
-        padding: 20px;
-        border: 2px solid blue;
-        display: block;
-        }      
+
+        .logout-btn:hover{
+            background-color:darkred;
+        }
+
+        /* ========== SIDEBAR ========== */
+
+        .admin-sidebar{
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:20%;
+            height:100vh;
+
+            background-color:#111;
+
+            padding-top:30px;
+
+            box-shadow:2px 0 10px rgba(0,0,0,0.2);
+        }
+
+        .sidebar-title{
+            color:white;
+            text-align:center;
+            margin-bottom:40px;
+            font-size:28px;
+        }
+
+        .admin-sidebar a{
+            display:block;
+
+            color:white;
+            text-decoration:none;
+
+            padding:18px 30px;
+
+            font-size:17px;
+
+            transition:0.3s ease;
+        }
+
+        .admin-sidebar a:hover{
+            background-color:#333;
+            padding-left:40px;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+
+        .admin-main{
+            margin-left:22%;
+            margin-top:100px;
+
+            padding:30px;
+        }
+
+        .admin-main h1{
+            margin-bottom:25px;
+            color:#222;
+        }
+
+        /* ========== TABLE ========== */
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
         table th{
-            margin-right: 10px;
+            background:#222;
+            color:white;
+
+            padding:15px;
+            text-align:center;
         }
+
+        table td{
+            padding:15px;
+            border:1px solid #ddd;
+            text-align:center;
+        }
+
+        table tr:nth-child(even){
+            background:#f9f9f9;
+        }
+
+        table tr:hover{
+            background:#f1f1f1;
+        }
+
+        /* ========== IMAGE ========== */
+
+        .item-image{
+            width:100px;
+            height:80px;
+
+            object-fit:cover;
+
+            border-radius:8px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+
+        @media(max-width:900px){
+
+            .admin-sidebar{
+                width:100%;
+                height:auto;
+                position:relative;
+            }
+
+            .admin-header{
+                left:0;
+                width:100%;
+            }
+
+            .admin-main{
+                margin-left:0;
+            }
+
+            table{
+                display:block;
+                overflow-x:auto;
+            }
+        }
+
     </style>
+
 </head>
+
 <body>
-    <div class="header">
-        <a href="../logout.php">Log Out</a>
+
+    <!-- ========== SIDEBAR ========== -->
+
+    <div class="admin-sidebar">
+
+        <h2 class="sidebar-title">
+            Dashboard
+        </h2>
+
+        <a href="admin_dashboard.php">
+            Admin Dashboard
+        </a>
+
+        <a href="add_items.php">
+            Add Menu Items
+        </a>
+
+        <a href="view_items.php">
+            View Menu Items
+        </a>
+
+        <a href="view_reservations.php">
+            View Reservations
+        </a>
+
     </div>
-    <div class="sidebar">
-        <a href="admin_dashboard.php">Admin Dashboard</a>
-        <a href="add_items.php">Add Menu Items</a>
-        <a href="view_items.php">View Menu Items</a>
+
+    <!-- ========== HEADER ========== -->
+
+    <div class="admin-header">
+
+        <div class="admin-header-title">
+            View Menu Items
+        </div>
+
+        <div>
+            <a href="../logout.php" class="logout-btn">
+                Log Out
+            </a>
+        </div>
+
     </div>
-    <div class="main">
+
+    <!-- ========== MAIN CONTENT ========== -->
+
+    <div class="admin-main">
+
+        <h1>Restaurant Menu Items</h1>
+
         <table>
+
             <thead>
+
                 <tr>
+
                     <th>ID</th>
                     <th>Image</th>
                     <th>Item Name</th>
-                    <th>Item Price</th>
-                    <th>Item Category</th>
+                    <th>Price</th>
+                    <th>Category</th>
+
                 </tr>
+
             </thead>
+
             <tbody>
+
                 <?php while($row = mysqli_fetch_assoc($result)){ ?>
-    <tr>
-        <td><?php echo $row['id'];?></td>
-        <td><img style="width: 100px" src="../image/<?php echo $row['image'];?>"></td>
-        <td><?php echo $row['name'];?></td>
-        <td><?php echo $row['price'];?></td>
-        <td><?php echo $row['category'];?></td>
-        </tr>
-<?php } ?>
-                
+
+                <tr>
+
+                    <td>
+                        <?php echo $row['id']; ?>
+                    </td>
+
+                    <td>
+
+                        <img
+                        class="item-image"
+                        src="../image/<?php echo $row['image']; ?>">
+
+                    </td>
+
+                    <td>
+                        <?php echo $row['name']; ?>
+                    </td>
+
+                    <td>
+                        $<?php echo $row['price']; ?>
+                    </td>
+
+                    <td>
+                        <?php echo $row['category']; ?>
+                    </td>
+
+                </tr>
+
+                <?php } ?>
+
             </tbody>
+
         </table>
+
     </div>
+
 </body>
 </html>
