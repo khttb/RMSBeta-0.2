@@ -82,16 +82,6 @@ $sql = "select * from menu_items";
                     <a href="index.html" aria-label="Home">
                         <li><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></li>
                     </a>
-                    <a href="#" aria-label="Search">
-                        <li><i class="fa-solid fa-magnifying-glass searchicon1" aria-hidden="true"></i></li>
-                    </a>
-                    <a href="">
-                        <li><i class="fa-solid fa-magnifying-glass searchicon" id="searchicon1" aria-hidden="true"></i></li>
-                    </a>
-                    <!-- <div class="search" id="searchinput1" role="search" aria-label="Site search">
-                        <input type="search" placeholder="Search food..." aria-label="Search food items">
-                        <i class="fa-solid fa-magnifying-glass srchicon" aria-hidden="true"></i>
-                    </div> -->
                     <a href="account.html" aria-label="My account">
                         <li><i class="fa-solid fa-user" id="user-mb" aria-hidden="true"></i></li>
                     </a>
@@ -100,8 +90,8 @@ $sql = "select * from menu_items";
             <nav class="nav" aria-label="Main navigation">
                 <ul>
                     <a href="index.html"><li>Home</li></a>
-                    <a href="#main_slide2"><li>About</li></a>
-                    <a href="menu.html"><li>Food Menu</li></a>
+                    <a href="./index.html#main_slide2"><li>About</li></a>
+                    <a href="menu.php"><li>Food Menu</li></a>
                     <a href="booking.html"><li>Order</li></a>
                 </ul>
             </nav>
@@ -125,8 +115,8 @@ $sql = "select * from menu_items";
             <ul>
                 <a href="index.html"><li>Home</li></a>
                 <a href="#main_slide2"><li>About</li></a>
-                <a href="menu.html"><li>Food Menu</li></a>
-                <a href="booking.html"><li>Order</li></a>
+                <a href="menu.php"><li>Food Menu</li></a>
+                <a href="booktable.php"><li>Reservations</li></a>
             </ul>
         </nav>
 
@@ -200,8 +190,8 @@ $sql = "select * from menu_items";
         <ul style="list-style:none;padding:0">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="menu.html">Food Menu</a></li>
-            <li><a href="booking.html">Make an order</a></li>
+            <li><a href="menu.php">Food Menu</a></li>
+            <li><a href="booktable.php">Make a Reservation</a></li>
         </ul>
         <p>&copy; 2026 FoodieHub. Powered by Alpha Team.</p>
     </nav>
